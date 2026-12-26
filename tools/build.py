@@ -100,7 +100,7 @@ def auction(b, k, who, room):
         else:
             tds = ''.join('<td>%s</td>' % c for c in r) + '<td></td>' * (4 - len(r))
         rows.append('<tr>%s</tr>' % tds)
-    head = ''.join('<th scope="col">%s<small>%s</small></th>' % (C.NAMES[s], who[s]) for s in order)
+    head = ''.join('<th scope="col">%s<small>%s</small></th>' % (C.NAMES[s], player(who[s])) for s in order)
     ns = b['ns1' if k == 't1' else 'ns2']
     res = ('%s by %s, %s' % (contract_text(t), who[con[3]], result(t))) if con else 'Passed out'
     return '<div class="auction"><table><caption>%s</caption><thead><tr>%s</tr></thead><tbody>%s</tbody></table><p class="result">%s<br>%s</p></div>' % (
@@ -124,9 +124,9 @@ def swing(b, us, them):
 
 
 def board(b, m):
-    who, (us, them) = C.lineup(m['opponent']), captains(m)
-    return '<figure class="board" id="board-%d">%s%s%s<figcaption>%s</figcaption><details><summary>The play, card by card</summary><p class="key">The leader’s seat is given first; the card that won is underlined.</p><div class="plays">%s%s</div></details></figure>' % (
-        b['board'], diagram(b), auction(b, 't1', who['t1'], 'Open Room'), auction(b, 't2', who['t2'], 'Closed Room'), swing(b, us, them),
+    who, (us, them) = C.lineup(m['opponent']), teams(m)
+    return '<figure class="board" id="board-%d">%s%s%s<figcaption%s>%s</figcaption><details><summary>The play, card by card</summary><p class="key">The leader’s seat is given first; the card that won is underlined.</p><div class="plays">%s%s</div></details></figure>' % (
+        b['board'], diagram(b), auction(b, 't1', who['t1'], 'Open Room'), auction(b, 't2', who['t2'], 'Closed Room'), ' class="raven"' if b['imps'] > 0 else '', swing(b, us, them),
         playthrough(b, 't1', who['t1'], 'Open Room'), playthrough(b, 't2', who['t2'], 'Closed Room'))
 
 
@@ -144,8 +144,13 @@ def position(b, room, after):
         ''.join(hand(left[s], s) for s in C.SEATS), compass('None', None), WORDS[n].capitalize(), room.capitalize(), C.NAMES[lead])
 
 
-def captains(m):
-    return C.OURS[0], C.THEIRS[m['opponent']][0]
+def teams(m):
+    return 'Team Raven', 'Team ' + C.TEAMS[m['opponent']]
+
+
+def player(name):
+    """a name in a table: Team Raven's in the site's green, so that the reader can see which side is which"""
+    return '<span class="raven">%s</span>' % name if name in C.RAVEN.values() else name
 
 
 def totals(m):
@@ -153,7 +158,7 @@ def totals(m):
 
 
 def scorecard(m):
-    us, them = captains(m)
+    us, them = teams(m)
     rows, run = [], [0, 0]
 
     def table(b, k):
@@ -171,13 +176,14 @@ def scorecard(m):
     return ('<div class="wide"><table class="scorecard"><caption>The scorecard</caption><thead><tr><th scope="col" rowspan="2">Board</th><th colspan="3" scope="colgroup">Open Room</th>'
             '<th colspan="3" scope="colgroup">Closed Room</th><th colspan="2" scope="colgroup">IMPs</th><th rowspan="2" scope="col" class="n">Score</th></tr><tr><th scope="col">Contract</th><th scope="col">Result</th>'
             '<th scope="col" class="n">N–S</th><th scope="col">Contract</th><th scope="col">Result</th><th scope="col" class="n">N–S</th><th scope="col" class="n">%s</th><th scope="col" class="n">%s</th></tr></thead>'
-            '<tbody>%s</tbody></table></div>' % (us, them, ''.join(rows)))
+            '<tbody>%s</tbody></table></div>' % (us[5:], them[5:], ''.join(rows)))
 
 
 def lineups(m):
-    who, (us, them), (a, b) = C.lineup(m['opponent']), captains(m), totals(m)
-    room = lambda k, n: '<div><h3>%s</h3><p>North–South: %s and %s<br>East–West: %s and %s</p></div>' % (n, who[k]['N'], who[k]['S'], who[k]['E'], who[k]['W'])
-    return ('<section class="match" aria-label="The match"><p class="final"><span class="team">%s</span> <span class="imps">%d</span> <span class="dash">–</span> <span class="imps">%d</span> <span class="team">%s</span></p>'
+    who, (us, them), (a, b) = C.lineup(m['opponent']), teams(m), totals(m)
+    pair = lambda k, a, b: '%s and %s' % (player(who[k][a]), player(who[k][b]))
+    room = lambda k, n: '<div><h3>%s</h3><p>North–South: %s<br>East–West: %s</p></div>' % (n, pair(k, 'N', 'S'), pair(k, 'E', 'W'))
+    return ('<section class="match" aria-label="The match"><p class="final"><span class="team">%s</span> <span class="raven">%d</span> <span class="dash">–</span> <span>%d</span> <span class="team">%s</span></p>'
             '<p class="units">IMPs over %s boards</p><div class="rooms">%s%s</div></section>' % (us, a, b, them, WORDS[len(m['boards'])], room('t1', 'Open Room'), room('t2', 'Closed Room')))
 
 
@@ -313,9 +319,9 @@ def main():
     if not ms:
         sys.exit('no reports')
     m = ms[0]
-    us, them = captains(m)
+    us, them = teams(m)
     items = ''.join('<li><a href="%s/"><time datetime="%s">%s</time><span class="t">%s</span><span class="r">%s %d, %s %d</span></a></li>' % (
-        x['date'], x['date'], nice(x['date']), text(x['meta']['title']), captains(x)[0], totals(x)[0], captains(x)[1], totals(x)[1]) for x in ms)
+        x['date'], x['date'], nice(x['date']), text(x['meta']['title']), teams(x)[0], totals(x)[0], teams(x)[1], totals(x)[1]) for x in ms)
     first = m['body'].split('<h2>')[0]
     write('index.html', page(NAME, 'A team-of-four bridge match, played and written up every day.',
           '<main><article class="lead"><p class="date"><time datetime="%s">%s</time></p><h1><a href="%s/">%s</a></h1><p class="deck">%s</p>%s%s<p class="more"><a href="%s/">Read the match report</a></p></article>'

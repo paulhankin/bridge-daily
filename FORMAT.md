@@ -12,11 +12,11 @@ Hands, auctions, results and scores are never typed in. A mark names a board, an
 
     ## Board 3: A heading
 
-    What would you bid as Rachel?
+    What would you bid as Nora?
 
     {hand 3 north}
 
-    Rachel tried 4♠, and the ♦10 was led.
+    Nora tried 4♠, and the ♦10 was led.
 
     {board 3}
 

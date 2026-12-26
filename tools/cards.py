@@ -10,16 +10,16 @@ BRIDGE = os.environ.get('BRIDGE', os.path.join(os.path.dirname(os.path.dirname(o
 os.environ.setdefault('BIDDER_MODELS', os.path.join(BRIDGE, 'bid', 'models'))
 BIDDER = os.environ.get('BIDDER', os.path.join(BRIDGE, 'bid', 'bidder'))
 
-# who sits where: at the first table ("Open Room") ours are North-South, at the second ("Closed Room") East-West
-OURS = ['Rachel', 'Rafael', 'Ramona', 'Raj']
-THEIRS = {'ben': ['Beatrice', 'Benedict', 'Bertrand', 'Bettina'], 'wbridge5': ['Walter', 'Willa', 'Winifred', 'Wesley']}
-PROGRAMS = {'ben': 'Ben', 'wbridge5': 'WBridge5'}
+# The teams. A player's initial is their seat: Team Raven is North-South in the Open Room (t1) and East-West in the Closed Room (t2).
+RAVEN = {'N': 'Nora', 'S': 'Simon', 'W': 'Walter', 'E': 'Edith'}
+VISITORS = {'ben': {'N': 'Nikolai', 'S': 'Svetlana', 'W': 'Wanda', 'E': 'Emil'}, 'wbridge5': {'N': 'Nicolas', 'S': 'Solange', 'W': 'Wilfrid', 'E': 'Étienne'}}
+TEAMS = {'ben': 'Ben', 'wbridge5': 'WBridge5'}
 
 
 def lineup(opp):
     """{table: {seat: name}}"""
-    o, t = OURS, THEIRS[opp]
-    return {'t1': {'N': o[0], 'S': o[1], 'W': t[0], 'E': t[1]}, 't2': {'W': o[2], 'E': o[3], 'N': t[2], 'S': t[3]}}
+    v = VISITORS[opp]
+    return {'t1': {'N': RAVEN['N'], 'S': RAVEN['S'], 'W': v['W'], 'E': v['E']}, 't2': {'N': v['N'], 'S': v['S'], 'W': RAVEN['W'], 'E': RAVEN['E']}}
 
 
 def vulnerable(vul, seat):

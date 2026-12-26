@@ -52,8 +52,8 @@ h1 { font: 400 clamp(2.2rem, 6.4vw, 3.5rem)/1.08 var(--display); margin: 0 auto 
 
 /* the result and who sat where */
 .match { border-block: 1px solid var(--rule); padding: 1.3rem 0 1.1rem; margin-block: 0 2rem; text-align: center }
-.final { font: 400 clamp(1.5rem, 5.6vw, 2.2rem)/1.2 var(--display); margin: 0; display: flex; justify-content: center; align-items: baseline; gap: .5em; font-variant-numeric: lining-nums }
-.final .imps { color: var(--baize) }
+.final { font: 400 clamp(1rem, 5.2vw, 2.2rem)/1.2 var(--display); white-space: nowrap; margin: 0; display: flex; justify-content: center; align-items: baseline; gap: .5em; font-variant-numeric: lining-nums }
+.raven { color: var(--baize) }
 .units { color: var(--soft); font-style: italic; margin: .1rem 0 .9rem }
 .rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
 .rooms h3 { font: 600 1rem/1.3 var(--text); margin: 0 0 .15rem }
@@ -81,7 +81,7 @@ h1 { font: 400 clamp(2.2rem, 6.4vw, 3.5rem)/1.08 var(--display); margin: 0 auto 
 .auction td { padding: .1rem .2rem .1rem 0; font-variant-numeric: lining-nums; white-space: nowrap }
 .auction tr:first-child td { padding-top: .35rem }
 .result { margin: .55rem 0 0; font-size: 1rem; line-height: 1.35; font-variant-numeric: lining-nums }
-.board figcaption { grid-column: 1 / -1; text-align: center; font-style: italic; color: var(--baize); font-size: 1.1rem; margin-top: .9rem; font-variant-numeric: lining-nums }
+.board figcaption { grid-column: 1 / -1; text-align: center; font-style: italic; font-size: 1.1rem; margin-top: .9rem; font-variant-numeric: lining-nums }
 details { grid-column: 1 / -1; margin-top: .35rem; font-size: .95rem }
 summary { cursor: pointer; color: var(--soft); text-align: center; padding: .35rem 0; list-style-position: inside }
 summary:hover { color: var(--link) }
