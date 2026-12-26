@@ -1,0 +1,155 @@
+@font-face { font-family: "BD Garamond"; src: url(fonts/garamond-400.woff2) format("woff2"); font-weight: 400; font-display: swap }
+@font-face { font-family: "BD Garamond"; src: url(fonts/garamond-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap }
+@font-face { font-family: "BD Garamond"; src: url(fonts/garamond-600.woff2) format("woff2"); font-weight: 600; font-display: swap }
+@font-face { font-family: "BD Caslon"; src: url(fonts/caslon-display.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: "BD Suits"; src: url(fonts/suits.woff2) format("woff2"); font-display: block }
+
+:root {
+  --paper: #fafaf5; --ink: #1c211d; --soft: #566058; --rule: #c6ccc2; --baize: #1f4d3a; --link: #1f4d3a; --red: #b0141d;
+  --felt: #1f4d3a; --felt-ink: #f4f5ee; --felt-vul: #b0141d; --tint: #f0f2ea;
+  --text: "BD Garamond", Garamond, "Hoefler Text", Palatino, "Palatino Linotype", Georgia, serif;
+  --display: "BD Caslon", "BD Garamond", Garamond, Georgia, serif;
+  --measure: 37rem; --broad: 60rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #131815; --ink: #e4e7df; --soft: #a0aaa2; --rule: #37403a; --baize: #8fc3a8; --link: #9fd0b6; --red: #f4837c;
+    --felt: #24523f; --felt-ink: #f4f5ee; --felt-vul: #a8242b; --tint: #1b221e; color-scheme: dark }
+}
+* { box-sizing: border-box }
+html { font-size: 112.5%; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.111rem/1.55 var(--text); font-variant-numeric: lining-nums proportional-nums;
+  padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px)) }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .16em }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--baize); outline-offset: 3px }
+.suit { font-family: "BD Suits", "DejaVu Sans", "Segoe UI Symbol", sans-serif; font-style: normal; font-weight: 400; font-size: .86em; line-height: 1; font-variant-emoji: text }
+.red { color: var(--red) }
+h1, h2, h3 { text-wrap: balance; font-weight: 400 }
+
+/* masthead */
+.masthead { max-width: var(--broad); margin: 0 auto; padding-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 2rem; row-gap: .2rem;
+  border-bottom: 4px double var(--baize); padding-bottom: .7rem }
+.masthead .name { margin: 0; font: 400 1.7rem/1.1 var(--display) }
+.masthead .name a { color: var(--baize); text-decoration: none }
+.masthead nav { display: flex; gap: 1.4rem; font-size: 1rem }
+.masthead nav a { color: var(--soft); text-decoration: none; padding: .3rem 0 }
+.masthead nav a:hover { color: var(--link); text-decoration: underline }
+.home .masthead { display: block; text-align: center; padding-top: 2.6rem }
+.home .masthead .name { font-size: clamp(3rem, 11vw, 5.4rem); line-height: 1 }
+.home .masthead nav { justify-content: center; margin-top: .9rem }
+
+/* the prose, on one narrow measure; boards and the scorecard broader */
+article > *, .lead > * { max-width: var(--measure); margin-inline: auto }
+article > .board, article > .wide { max-width: var(--broad) }
+p { margin: 0 auto 1rem }
+article > p + p { margin-top: 0 }
+h2 { font: 400 1.75rem/1.2 var(--display); margin: 2.6rem auto .8rem; color: var(--ink) }
+blockquote { margin: 1.4rem auto; padding-left: 1.2rem; border-left: 1px solid var(--baize); font-style: italic; color: var(--soft) }
+blockquote p { margin: 0 }
+.title { text-align: center; margin: 2.8rem auto 1.8rem }
+.date { color: var(--soft); font-style: italic; margin-bottom: .5rem }
+h1 { font: 400 clamp(2.2rem, 6.4vw, 3.5rem)/1.08 var(--display); margin: 0 auto .8rem }
+.deck { font-size: 1.27rem; line-height: 1.4; color: var(--soft); font-style: italic; text-wrap: balance; margin-bottom: 0 }
+
+/* the result and who sat where */
+.match { border-block: 1px solid var(--rule); padding: 1.3rem 0 1.1rem; margin-block: 0 2rem; text-align: center }
+.final { font: 400 clamp(1.5rem, 5.6vw, 2.2rem)/1.2 var(--display); margin: 0; display: flex; justify-content: center; align-items: baseline; gap: .5em; font-variant-numeric: lining-nums }
+.final .imps { color: var(--baize) }
+.units { color: var(--soft); font-style: italic; margin: .1rem 0 .9rem }
+.rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+.rooms h3 { font: 600 1rem/1.3 var(--text); margin: 0 0 .15rem }
+.rooms p { margin: 0; font-size: 1rem; line-height: 1.4 }
+
+/* a board: the diagram and the two auctions */
+.board { margin: 1.4rem auto 1.6rem; border-block: 1px solid var(--rule); padding: 1.2rem 0 .9rem; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: 2rem; font-size: 1rem; scroll-margin-top: 1rem }
+.diagram { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-areas: "deal north ." "west mid east" ". south ."; align-items: center; justify-items: start; row-gap: .5rem; column-gap: .3rem; line-height: 1.32; align-self: start }
+.deal { grid-area: deal; margin: 0; font-size: .95rem; line-height: 1.32; align-self: start; color: var(--soft); max-width: 8.5rem }
+.deal b { color: var(--ink); font-weight: 600; font-size: 1.05rem }
+.hand { list-style: none; margin: 0; padding: 0; font-variant-numeric: lining-nums; white-space: nowrap }
+.hand li { display: flex; align-items: baseline; gap: .38em }
+.hand .suit { width: 1em; text-align: center }
+.ranks { word-spacing: .04em } .ten { letter-spacing: -.07em; margin-right: .07em }
+.north { grid-area: north } .south { grid-area: south } .west { grid-area: west } .east { grid-area: east }
+.compass { grid-area: mid; display: grid; grid-template-areas: ". n ." "w . e" ". s ."; grid-template-columns: repeat(3, 1.55rem); grid-template-rows: repeat(3, 1.55rem); place-items: center; background: var(--felt); color: var(--felt-ink); font-weight: 600; font-size: .95rem; line-height: 1; justify-self: start }
+.compass .n { grid-area: n } .compass .s { grid-area: s } .compass .w { grid-area: w } .compass .e { grid-area: e }
+.compass span { padding: .18rem .3rem; min-width: 1.35rem; text-align: center }
+.compass .vul { background: var(--felt-vul) }
+.compass .dealer { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .18em }
+.auction table { width: 100%; border-collapse: collapse; table-layout: fixed; line-height: 1.4 }
+.auction caption, .play caption { text-align: left; font-weight: 600; font-size: 1.05rem; padding-bottom: .25rem }
+.auction th { text-align: left; font-weight: 400; font-size: .92rem; line-height: 1.2; padding: 0 .2rem .3rem 0; border-bottom: 1px solid var(--rule); vertical-align: top }
+.auction th small { display: block; font-size: .86rem; font-style: italic; color: var(--soft); letter-spacing: -.01em }
+.auction td { padding: .1rem .2rem .1rem 0; font-variant-numeric: lining-nums; white-space: nowrap }
+.auction tr:first-child td { padding-top: .35rem }
+.result { margin: .55rem 0 0; font-size: 1rem; line-height: 1.35; font-variant-numeric: lining-nums }
+.board figcaption { grid-column: 1 / -1; text-align: center; font-style: italic; color: var(--baize); font-size: 1.1rem; margin-top: .9rem; font-variant-numeric: lining-nums }
+details { grid-column: 1 / -1; margin-top: .35rem; font-size: .95rem }
+summary { cursor: pointer; color: var(--soft); text-align: center; padding: .35rem 0; list-style-position: inside }
+summary:hover { color: var(--link) }
+.key { text-align: center; color: var(--soft); font-style: italic; margin: .2rem 0 .8rem }
+.plays { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem }
+.play { border-collapse: collapse; width: 100%; font-variant-numeric: lining-nums; line-height: 1.45 }
+.play th { font-weight: 400; color: var(--soft); text-align: right; padding-right: .7rem; width: 2rem }
+.play td { padding: 0 .3rem 0 0 }
+.play .won { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em }
+
+/* one hand, or one auction, by itself */
+.onehand + .onehand { margin-top: -.6rem }
+.onehand { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.3em; margin-block: 1.2rem 1.4rem; font-size: 1.2rem }
+.onehand > span { white-space: nowrap } .onehand .ranks { margin-left: .3em }
+.alone { margin: 1.3rem auto; padding: 1rem 0; border-block: 1px solid var(--rule); font-size: 1rem }
+.alone .auction { max-width: 24rem; margin: 0 auto }
+
+/* the cards left */
+.position { margin: 1.3rem auto; padding: .9rem 0; border-block: 1px solid var(--rule); font-size: 1rem }
+.position .diagram { grid-template-columns: auto auto auto; justify-content: center; column-gap: 1.6rem; grid-template-areas: ". north ." "west mid east" ". south ." }
+.position figcaption { text-align: center; color: var(--soft); font-style: italic; margin-top: .7rem }
+
+/* the scorecard */
+.wide { overflow-x: auto; margin-block: 2rem }
+.scorecard { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: 1rem; font-variant-numeric: lining-nums tabular-nums; line-height: 1.4 }
+.scorecard caption { text-align: left; font: 400 1.5rem/1.2 var(--display); padding-bottom: .6rem }
+.scorecard th, .scorecard td { text-align: left; font-weight: 400; padding: .3rem .6rem .3rem 0; white-space: nowrap }
+.scorecard thead th { color: var(--soft); font-size: .95rem; vertical-align: bottom }
+.scorecard thead tr:first-child th[colspan] { border-bottom: 1px solid var(--rule); color: var(--ink) }
+.scorecard thead tr:last-child th { border-bottom: 1px solid var(--baize) } .scorecard thead th[rowspan] { border-bottom: 1px solid var(--baize) }
+.scorecard tbody td, .scorecard tbody th { border-bottom: 1px solid var(--rule) }
+.scorecard .n { text-align: right }
+.scorecard tbody td:nth-child(5), .scorecard thead tr:last-child th:nth-child(4), .scorecard thead tr:first-child th:nth-child(3) { padding-left: 1.4rem }
+.scorecard .i { font-weight: 600 }
+
+.near { max-width: var(--broad); margin: 3rem auto 0; display: flex; justify-content: space-between; gap: 2rem }
+.near a { text-decoration: none } .near [rel=next] { margin-left: auto; text-align: right }
+.near small { display: block; color: var(--soft); font-size: .95rem; font-style: italic }
+
+/* the front page */
+.lead { text-align: center; padding-top: 2rem }
+.lead h1 a { color: var(--ink); text-decoration: none } .lead h1 a:hover { text-decoration: underline; text-decoration-thickness: 1px }
+.lead .deck { margin-bottom: 1.6rem }
+.lead > p:not(.date, .deck, .more, .onehand) { text-align: left }
+.more { font-size: 1.15rem }
+#archive { max-width: var(--broad); margin: 3rem auto 0; border-top: 1px solid var(--rule); padding-top: .2rem }
+#archive h2 { margin: 1.4rem 0 .6rem }
+.archive { list-style: none; margin: 0; padding: 0 }
+.archive a { display: grid; grid-template-columns: 13.5rem 1fr auto; gap: .2rem 1.4rem; padding: .7rem 0; border-top: 1px solid var(--rule); color: var(--ink); text-decoration: none; align-items: baseline }
+.archive a:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em }
+.archive time { color: var(--soft); font-style: italic } .archive .t { font-size: 1.2rem } .archive .r { color: var(--soft); font-variant-numeric: lining-nums }
+.about h2 { font-size: 1.5rem; margin-top: 2rem }
+footer { max-width: var(--broad); margin: 3.5rem auto 0; border-top: 4px double var(--baize); padding: 1rem 0 2.5rem; text-align: center; color: var(--soft); font-size: 1rem }
+
+@media (max-width: 60rem) {
+  .board { grid-template-columns: 1fr 1fr; row-gap: 1.5rem; max-width: 42rem }
+  .board .diagram { grid-column: 1 / -1; width: 100%; max-width: 30rem; justify-self: center }
+}
+@media (max-width: 34rem) {
+  html { font-size: 106.25% }
+  .board { grid-template-columns: minmax(0, 1fr) }
+  .board .diagram { grid-template-columns: auto auto auto; justify-content: space-between }
+  .deal { max-width: 6.6rem; font-size: .9rem }
+  .hand { font-size: 1.02rem }
+  .plays, .rooms { grid-template-columns: minmax(0, 1fr) }
+  .archive a { grid-template-columns: 1fr }
+}
+@media print {
+  :root { --paper: #fff; --ink: #000 }
+  html { font-size: 10pt } nav, details { display: none } .board { break-inside: avoid }
+}
