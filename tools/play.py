@@ -17,10 +17,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-BRIDGE = os.environ.get('BRIDGE', os.path.join(os.path.dirname(ROOT), 'bridge'))
+BRIDGE = os.path.abspath(os.environ.get('BRIDGE', os.path.join(os.path.dirname(ROOT), 'bridge')))
 BID = os.path.join(BRIDGE, 'bid')
-BIDDER = os.environ.get('BIDDER', os.path.join(BID, 'bidder'))
-WORK = os.environ.get('DAILY_WORK', '/tmp/bridge-daily')
+BIDDER = os.path.abspath(os.environ.get('BIDDER', os.path.join(BID, 'bidder')))
+WORK = os.path.abspath(os.environ.get('DAILY_WORK', '/tmp/bridge-daily'))
 BOARDS = 8
 
 
@@ -83,7 +83,8 @@ def play(opp, seed):
         rs = [json.loads(l) for f in sorted(glob.glob(out + '/*.jsonl')) for l in open(f)]
         return {r['board']: r for r in rs if 'imps' in r}
     if len(got()) < BOARDS:
-        ps = [(subprocess.Popen(c, env=e, stdout=open('%s/%d.log' % (out, i), 'w'), stderr=subprocess.STDOUT)) for i, (c, e) in enumerate(procs(opp, seed, out))]
+        # run in the work directory: the match tools leave copies of the bot where they are started
+        ps = [subprocess.Popen(c, env=e, cwd=out, stdout=open('%s/%d.log' % (out, i), 'w'), stderr=subprocess.STDOUT) for i, (c, e) in enumerate(procs(opp, seed, out))]
         for p in ps:
             p.wait()
     b = got()
