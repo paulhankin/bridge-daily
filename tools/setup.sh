@@ -6,12 +6,12 @@ OPP=${1:?setup.sh ben|wbridge5}
 ROOT=$(cd "$(dirname "$0")/.." && pwd); UP=$(dirname "$ROOT")
 BRIDGE=${BRIDGE:-$UP/bridge}; AXIOM=${AXIOM:-$UP/axiom}; DAILY_WORK=${DAILY_WORK:-$HOME/bridge-daily-work}
 BEN_DIR=${BEN_DIR:-$HOME/ben}; BEN_ENV=${BEN_ENV:-$HOME/benenv}; WB5_EXE=${WB5_EXE:-$HOME/wbridge5/app/Wbridge5.exe}
-# the compiler that is known to build our bot; change it when the bot needs a newer one
-AXIOM_COMMIT=330caf5103eda11b6445b77359bf86b44edd07ca
 WB5_SHA=7ba8ce9c04ec3d92be54d0514735271fa799c24e24f0c1e42d3f9727678cccc0
 mkdir -p "$DAILY_WORK"; LOG=$DAILY_WORK/setup.log; : > "$LOG"
 say() { echo "$(date -u +%T) $*"; }
 for d in "$BRIDGE/bid" "$AXIOM/cmd/axiom"; do [ -d "$d" ] || { echo "missing: $d (clone the repository there)"; exit 1; }; done
+# the compiler that our bot is written for: the bot's repository names it
+AXIOM_COMMIT=$(cat "$BRIDGE/bid/tools/ben/AXIOM_COMMIT")
 apt_get() { DEBIAN_FRONTEND=noninteractive apt-get "$@" >> "$LOG" 2>&1; }
 
 BIDDER=$DAILY_WORK/bidder; WANT="$(git -C "$BRIDGE" rev-parse HEAD) $AXIOM_COMMIT"
@@ -20,7 +20,7 @@ if [ ! -x "$BIDDER" ] || [ "$(cat "$DAILY_WORK/built" 2>/dev/null)" != "$WANT" ]
   # in a worktree of its own, so that the checkout is left as it is
   git -C "$AXIOM" cat-file -e "$AXIOM_COMMIT^{commit}" 2>/dev/null || git -C "$AXIOM" fetch -q --depth 1 origin "$AXIOM_COMMIT"
   T=$DAILY_WORK/axiom; [ -d "$T" ] || git -C "$AXIOM" worktree add -q --detach "$T" "$AXIOM_COMMIT"
-  [ "$(git -C "$T" rev-parse HEAD)" = "$AXIOM_COMMIT" ] || git -C "$T" checkout -q "$AXIOM_COMMIT"
+  [ "$(git -C "$T" rev-parse HEAD)" = "$AXIOM_COMMIT" ] || { git -C "$T" checkout -q "$AXIOM_COMMIT"; rm -f "$T/cmd/axiom/build/axiom"; }
   [ -x "$T/cmd/axiom/build/axiom" ] || (cd "$T" && cmd/axiom/bootstrap.sh) >> "$LOG" 2>&1
   grep -q avx512f /proc/cpuinfo && CPU=x86-64-v4 || CPU=x86-64-v3
   (cd "$BRIDGE/bid" && "$T/cmd/axiom/build/axiom" build . --target=x86_64 --cpu=$CPU -O2 -o "$BIDDER") >> "$LOG" 2>&1
