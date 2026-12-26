@@ -39,7 +39,7 @@ def main():
         for k, room in (('t1', 'OPEN ROOM'), ('t2', 'CLOSED ROOM')):
             t, con = b[k], C.contract(b[k])
             who = seats[k]
-            print('-- %s: N %s, E %s, S %s, W %s. %s, %s tricks, N-S %+d' % (room, who['N'], who['E'], who['S'], who['W'], t['contract'], t['tricks'], b['ns1' if k == 't1' else 'ns2']))
+            print('-- %s: N %s, E %s, S %s, W %s. %s, %s tricks, N-S %+d' % (room, who['N'], who['E'], who['S'], who['W'], t['contract'], t.get('tricks', 'no'), b['ns1' if k == 't1' else 'ns2']))
             for x in explain(b, t):
                 print('     ' + x)
             if not con:
