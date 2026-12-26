@@ -17,13 +17,13 @@ Heroes, not saints. The facts stay exactly as they were:
 
 | | Open Room | Closed Room |
 |---|---|---|
-| Team Raven (ours) | Nora and Simon, North–South | Edith and Walter, East–West |
-| Team Ben | Emil and Wanda, East–West | Nikolai and Svetlana, North–South |
-| Team WBridge5 | Étienne and Wilfrid, East–West | Nicolas and Solange, North–South |
+| Team Raven (ours) | Alice and George, North–South | Oliver and Harriet, East–West |
+| Team Ben | Milena and Pavel, East–West | Zofia and Tomasz, North–South |
+| Team WBridge5 | Juliette and Laurent, East–West | Camille and Bastien, North–South |
 
-A player's initial is their seat. Team Raven's names are English, Team Ben's Eastern European and Team WBridge5's French. They are invented; never use a real player's name. The names live in `tools/cards.py`.
+No two players in a match share an initial. Team Raven's names are English, Team Ben's Eastern European and Team WBridge5's French. They are invented; never use a real player's name. The names live in `tools/cards.py`.
 
-Call the teams Team Raven, Team Ben and Team WBridge5. Refer to a player by name or by role (declarer, East, partner), not by pronoun.
+Call the teams Team Raven, Team Ben and Team WBridge5. Refer to a player by name or by role (declarer, dummy, partner), not by pronoun.
 
 ## Shape
 
@@ -39,9 +39,10 @@ About 500 words for the whole match, not counting the diagrams.
 Say what mattered, why, and what it was worth, then stop.
 
 - Don't retell what the diagram, the auction or the play table already shows. Give the reader the reason, not the sequence.
-- Use the words a bridge writer would: declarer, dummy, the defence, East, partner. They read better than a player's name in every sentence. Use names for whoever matters in that board.
+- Use the words a bridge writer would: declarer, dummy, the defence, partner. They read better than a player's name in every sentence. Name only the players who matter on that board, and say "Team Ben" when it was the side that mattered.
+- Keep compass points out of the prose. The diagrams and auctions show the seats, and a reader shouldn't have to match East to a name.
 - Vary the sentences. A string of short ones sounds like a list.
-- No jokes at the end of a paragraph, no nudges to the reader ("now take Nikolai's cards"), no drama ("this was the board that turned the match"). One problem put to the reader is enough for a report.
+- No jokes at the end of a paragraph, no nudges to the reader ("now take Zofia's cards"), no drama ("this was the board that turned the match"). One problem put to the reader is enough for a report.
 - Give a player's reasons only where the bidding or the cards make them plain.
 
 British spelling. Tens are `10`. Suits are the symbols: `♠♥♦♣`, a card is `♠A`, a contract is `4♠` or `3NT`. Explain only the conventions a club player might not know.

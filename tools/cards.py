@@ -10,9 +10,9 @@ BRIDGE = os.environ.get('BRIDGE', os.path.join(os.path.dirname(os.path.dirname(o
 os.environ.setdefault('BIDDER_MODELS', os.path.join(BRIDGE, 'bid', 'models'))
 BIDDER = os.environ.get('BIDDER', os.path.join(BRIDGE, 'bid', 'bidder'))
 
-# The teams. A player's initial is their seat: Team Raven is North-South in the Open Room (t1) and East-West in the Closed Room (t2).
-RAVEN = {'N': 'Nora', 'S': 'Simon', 'W': 'Walter', 'E': 'Edith'}
-VISITORS = {'ben': {'N': 'Nikolai', 'S': 'Svetlana', 'W': 'Wanda', 'E': 'Emil'}, 'wbridge5': {'N': 'Nicolas', 'S': 'Solange', 'W': 'Wilfrid', 'E': 'Étienne'}}
+# The teams. No two players in a match share an initial. Team Raven is North-South in the Open Room (t1) and East-West in the Closed Room (t2).
+RAVEN = {'N': 'Alice', 'S': 'George', 'W': 'Harriet', 'E': 'Oliver'}
+VISITORS = {'ben': {'N': 'Zofia', 'S': 'Tomasz', 'W': 'Pavel', 'E': 'Milena'}, 'wbridge5': {'N': 'Camille', 'S': 'Bastien', 'W': 'Laurent', 'E': 'Juliette'}}
 TEAMS = {'ben': 'Ben', 'wbridge5': 'WBridge5'}
 
 
