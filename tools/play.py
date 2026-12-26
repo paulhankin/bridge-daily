@@ -2,10 +2,11 @@
 """Plays a day's match: eight boards, duplicate, our bot against Ben or WBridge5, each at full strength.
 
     play.py [YYYY-MM-DD] [--opponent ben|wbridge5]
+    play.py --who [YYYY-MM-DD]                          only says who the day's opponent is
 
 The opponent alternates by date and the deals come from the date, so a day's match can be played again. A dull match (see dull(): no
-regard to who won it) is dealt again, up to five times. Writes matches/DATE/match.json. Needs the repository paulhankin/bridge beside this
-one ($BRIDGE), our bot built ($BIDDER), and Ben (bid/tools/ben/setup.sh) or WBridge5 (bid/tools/tm/README.md) installed."""
+regard to who won it) is dealt again, up to five times. Writes matches/DATE/match.json, and won't replace the match of a day that has a report.
+Needs what tools/setup.sh installs, and the environment that it leaves."""
 import argparse
 import datetime
 import glob
@@ -97,9 +98,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('date', nargs='?', default=datetime.datetime.now(datetime.timezone.utc).date().isoformat())
     ap.add_argument('--opponent', choices=['ben', 'wbridge5'])
+    ap.add_argument('--who', action='store_true')
     a = ap.parse_args()
     day = datetime.date.fromisoformat(a.date)
     opp = a.opponent or opponent(day)
+    if a.who:
+        return print(opp)
+    if os.path.exists(os.path.join(ROOT, 'matches', a.date, 'report.md')):
+        sys.exit('%s already has its report' % a.date)
     passed = []
     for k in range(5):
         seed = int(day.strftime('%Y%m%d')) * 10 + k

@@ -1,6 +1,6 @@
 # Bridge Daily
 
-A static site with one bridge match a day: eight boards of teams-of-four between our bot (from `paulhankin/bridge`) and a visiting program, written up as a bridge journal would.
+A static site with one bridge match a day: eight boards of teams-of-four between our bot and a visiting program, written up as a bridge journal would.
 
 - `docs/` is the site, built and checked in. GitHub Pages serves it: Settings > Pages > Deploy from a branch > `main`, `/docs`.
 - `matches/DATE/match.json` is the record of a match, `matches/DATE/report.md` its report.
@@ -9,11 +9,15 @@ A static site with one bridge match a day: eight boards of teams-of-four between
 
 ## A day's report
 
-    export BIDDER=/path/to/bidder                     # our bot, built from ../bridge/bid
+    tools/setup.sh ben                                # or wbridge5: a bare machine to a ready one, about three minutes
+    . ~/bridge-daily-work/env
     python3 tools/play.py 2026-12-26                  # plays the match: about a quarter of an hour on four cores
     python3 tools/notes.py 2026-12-26                 # everything a writer needs: hands, auctions explained, play, double-dummy costs
+    python3 tools/whatif.py 2026-12-26 6 closed S8    # checks a claim: what if a spade is led?
     $EDITOR matches/2026-12-26/report.md              # how to write one: WRITING.md, the format: FORMAT.md
-    python3 tools/build.py                            # rebuilds docs/
+    python3 tools/test.py && python3 tools/build.py   # checks everything, rebuilds docs/
+
+`python3 tools/play.py --who 2026-12-26` says who the opponent is that day.
 
 `play.py` takes the opponent from the date, Ben one day and WBridge5 the next, and the deals from the date too. A dull match is dealt again (`dull()` in `play.py`: at least three swings of 3 IMPs or more, one of 6 or more, and three boards with a game or slam). The test takes no account of who won, and `match.json` lists what was passed over.
 
@@ -21,9 +25,7 @@ Both opponents play at full strength: Ben with its own full configuration (200 s
 
 ## What it needs
 
-- `paulhankin/bridge` beside this repository, or at `$BRIDGE`, and its bot built (`bid/README.md`).
-- Ben: `bid/tools/ben/setup.sh` there, with `$BEN_DIR` and `$BEN_ENV`.
-- WBridge5 under Wine: `bid/tools/tm/README.md` there, with `$WB5_EXE`.
+Our bot's repository and its compiler's, `bridge` and `axiom`, cloned beside this one (or at `$BRIDGE` and `$AXIOM`; shallow clones will do). `tools/setup.sh` builds the bot and installs the day's opponent: Ben from its repository, or WBridge5 under Wine from its author's site.
 
 ## Fonts
 

@@ -11,7 +11,7 @@ Heroes, not saints. The facts stay exactly as they were:
 - Scores, bids and cards are as in `match.json`. Never invent a trick, a remark that settles an argument, or a reason a contract failed.
 - If ours went wrong, say so. If the other side did well, say so.
 - What a player "thought" is the writer's reading of the cards. Keep it to what that player could see.
-- Say "could have been beaten" or "was cold" only if `notes.py` bears it out (its double-dummy tables and the cards marked with a cost), or a line can be shown trick by trick. A cost seen with all four hands in view is not always a mistake at the table: say which it was.
+- Say "could have been beaten", "was cold" or "a spade lead beats it" only if you have checked it: `notes.py` gives the double-dummy tables and the cost of each card played, and `whatif.py` answers for any other lead or line. A cost seen with all four hands in view is not always a mistake at the table: say which it was.
 
 ## The people
 
