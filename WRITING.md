@@ -1,10 +1,10 @@
 # Writing a report
 
-The site reads like a good bridge journal: a reporter who was in the room, knows the game, and enjoys it.
+The site should read like a good bridge journal: brief, exact and unshowy.
 
 ## Whose story it is
 
-**Our players are always the heroes.** Tell the match from the side of Rachel, Rafael, Ramona and Raj, win or lose. Follow their plans and problems, and give the reader their hand to look at first (`{hand 3 north}`). When they lose a board, it is a setback in their story: say what they were up against, and be fair about it.
+**Our players are always the heroes.** Tell the match from the side of Rachel, Rafael, Ramona and Raj, win or lose. Follow their plans and problems. When they lose a board, it is a setback in their story: say what they were up against, and be fair about it.
 
 Heroes, not saints. The facts stay exactly as they were:
 
@@ -15,17 +15,27 @@ Heroes, not saints. The facts stay exactly as they were:
 
 ## The people
 
-Ours: Rachel (North) and Rafael (South) in the Open Room; Ramona (West) and Raj (East) in the Closed Room. The visitors, in the same order of seats, are in `tools/cards.py`. They are invented; never use a real player's name. Refer to a player by name rather than by pronoun.
+Ours: Rachel (North) and Rafael (South) in the Open Room; Ramona (West) and Raj (East) in the Closed Room. The visitors, in the same order of seats, are in `tools/cards.py`. They are invented; never use a real player's name. Refer to a player by name or by role (declarer, East, partner), not by pronoun.
 
 ## Shape
 
-- `title`: specific to the match, such as a card, a contract or a turn of events. `deck`: one or two sentences with the result in them.
-- An opening of two or three paragraphs that says what kind of match it was.
-- The boards in order. The two or three that decided the match get most of the space, with a `{position}` where the play turns. Flat boards get a paragraph.
-- The `{scorecard}`, then a short closing on what the match turned on.
+About 500 words for the whole match, not counting the diagrams.
+
+- `title`: short and specific to the match. `deck`: one sentence with the result in it.
+- An opening that gets to the point of the match in a few lines.
+- The boards in order, each headed `## Board 3`, with the diagram first and the words after it. The two or three that decided the match get a couple of short paragraphs, and a `{position}` if the play turns on one. The rest get two or three sentences. A flat board needs only one.
+- The `{scorecard}`, then two or three sentences to close.
 
 ## Style
 
-British spelling. Tens are `10`. Suits are the symbols: `♠♥♦♣`, a card is `♠A`, a contract is `4♠` or `3NT`. Explain a convention in a few words the first time it comes up. Plain sentences and dry wit; no clichés, no padding, no exclamation marks.
+Say what mattered, why, and what it was worth, then stop.
+
+- Don't retell what the diagram, the auction or the play table already shows. Give the reader the reason, not the sequence.
+- Use the words a bridge writer would: declarer, dummy, the defence, East, partner. They read better than a player's name in every sentence. Use names for whoever matters in that board.
+- Vary the sentences. A string of short ones sounds like a list.
+- No jokes at the end of a paragraph, no nudges to the reader ("now take Bertrand's cards"), no drama ("this was the board that turned the match"). One problem put to the reader is enough for a report.
+- Give a player's reasons only where the bidding or the cards make them plain.
+
+British spelling. Tens are `10`. Suits are the symbols: `♠♥♦♣`, a card is `♠A`, a contract is `4♠` or `3NT`. Explain only the conventions a club player might not know.
 
 The format of the file, and the marks for diagrams and tables, are in `FORMAT.md`.
