@@ -51,7 +51,7 @@ Alice opened with eleven points and Camille did not, so the board was passed out
 
 George had doubled twice and then raised to 3♥. Alice had a fifth trump and went on to game, but the ♣K lay under the ace and queen. Four losers were unavoidable once Juliette led a trump, and 4♥ was one down.
 
-Camille passed 3♥. Oliver led the ♣A and continued with the queen, which set up the king and allowed ten tricks. A spade lead, the suit that Harriet had bid, beats 3♥, though leading from the king is not attractive.
+In the other room Bastien doubled a third time instead, and passed when Camille bid 3♥. Oliver led the ♣A and continued with the queen, which set up the king and allowed ten tricks. A spade lead, the suit that Harriet had bid, beats 3♥, though leading from the king is not attractive.
 
 ## Board 7
 
